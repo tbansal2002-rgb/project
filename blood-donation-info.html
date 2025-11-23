@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous"> 
+    <script>
+        function loadFile(ref)
+        {
+            //alert();
+            var image=document.getElementById('prev');
+            image.src=URL.createObjectURL(ref.files[0]);
+        };
+    </script>
+  </head>
+  <body>
+    <div class="container">
+    <form method="post" enctype="multipart/form-data">    
+        <center>
+        <img src="pic/Blood-Donation-1.jpg"width:"500px" height="350px">
+    </center>
+        <hr>
+        <div lass="row">
+        <div class="col-md-6">
+          <label for="inputEmail" class="form-label">Email</label>
+          <input type="email"  name="inputEmail" class="form-control" id="inputEmail">
+        </div>
+        
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <label for="date" class="form-label">Date of Donation</label>
+            <input type="date" class="form-control"  name="date" id="date">
+          </div>
+        <div class="col-md-6">
+          <label for="occasion" class="form-label">Occasion of Donation(camp/school/etc)......</label>
+          <input type="text" class="form-control" id="occasion" name="occasion" placeholder="1234 Main St">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-8">
+          <label for="Address" class="form-label">Address of Donations</label>
+          <input type="text" class="form-control" id="Address" name="Address" placeholder="", studio, or floor">
+        </div>
+          <div class="col-md-4">
+            <label for="city" class="form-label">city</label>
+            <select id="city" name="city" class="form-select">
+              <option selected>Choose...</option>
+              <option>Bathinda</option>
+              <option>Rampura</option>
+              <option>Chandigarh</option>
+              <option>Mohali</option>
+              <option>Banglore</option>
+              <option>Mumbai</option>
+              <option>Pune</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <label for="certificate" class="form-label">upload valid certificate of blood donation</label>
+                <input type="file" class="form-control" id="certificate" name="certificate" placeholder="" onchange="loadFile(this)" >
+                  <img src="" id="prev" width="200" height="150">
+              </div>
+        </div>
+        <center>
+        <div class="col-12">
+          <button type="submit"style="margin-top:30px" formaction="/donerentry" class="btn btn-primary">Sign in</button>
+        </div>
+    </center>
+      </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa" crossorigin="anonymous"></script>
+  </body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script
+    src="https://code.jquery.com/jquery-3.6.0.min.js"  integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+    crossorigin="anonymous"></script>
+     <script>
+      $(document).ready(function(){
+        //alert();
+        $("#btnsignup").click(function(){
+          //alert();
+          var email=$("#txtEmail").val();
+          var pwd=$("#txtPwd").val();
+          var type=$("#utype").val();
+
+          var url="/signup-process?xEmail="+email+"&ypwd="+pwd+"&ztype="+type;
+          //var xhttp = new XMLHttpRequest(x,y);
+          //$("#res").html(response);
+            //alert(response);
+          
+          //fire ajax
+          $.get(url,function(response){
+            
+            $("#res").html(response);
+            //alert(response);
+          })
+        });
+
+        $("#login-heree").click(function()
+        {
+  
+  var email=$("#txtEmail1").val();
+  var pwd=$("#txtPwd1").val();
+  //var type=$("#utype").val();
+
+  var url="/login-here?x="+email+"&y="+pwd;
+  alert(url);
+  //fire ajax
+  localStorage.setItem("activeuser",email)
+  $.getJSON(url,function(responseJSON)
+  {
+    alert(JSON.stringify(responseJSON));
+    if(responseJSON.length==0)
+    {
+      $("#res1").html("Ivalid Email/Password-No Record Found");
+    }
+    else
+    {
+          //$("#res1").html("valid user:"+responseJSON[0].type);
+          if(responseJSON[0].type=="Gold")
+              window.location.href="dash-gold.html";
+          else if(responseJSON[0].type=="Silver")
+          {
+            alert("silver");
+            window.location.href="dash-silver.html";
+          }
+          else 
+            window.location.href="adminpannel.html";
+    }
+  })
+});
+});
+    
+    </script>
+  </head>
+  <body>
+    <center>
+    <h1>Home Page</h1>
+    <hr>
+    <a href="#" data-bs-toggle="modal" data-bs-target="#signupmodal">Signup</a> ||
+    <a href="#" data-bs-toggle="modal" data-bs-target="#login-here">login-here</a>
+</center>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa" crossorigin="anonymous"></script>
+
+
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="signupmodal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="txtEmail" value="bcebti@gmail.com">
+          </div>
+          <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">Password</label>
+            <input type="password" class="form-control" id="txtPwd" value="123456789">
+          </div>
+          <div class="form-floating">
+            <select class="form-select" id="utype" aria-label="Floating label select example">
+              <option selected>Are you??</option>
+              <option value="Gold">Patient</option>
+              <option value="Silver">Donar</option>
+              <option value="Admin">Admin</option>
+            </select>
+            <center>
+          <button type="button" class="btn btn-primary" id="btnsignup" margin-top:"20px">Sign in</button>
+        </center>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+       <div id="res">*</div>
+      </div>
+      
+      </div>
+    </div>
+  </div>
+
+
+<!-- Button trigger modal -->
+
+<!-- Modal -->
+<div class="modal fade" id="login-here" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel"></h5>login-here</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-floating mb-3">
+          <input type="email" class="form-control" id="txtEmail1" placeholder="name@example.com">
+          <label for="floatingInput">Email address</label>
+        </div>
+        <div class="form-floating">
+          <input type="password" class="form-control" id="txtPwd1" placeholder="Password">
+          <label for="floatingPassword">Password</label>
+        </div>
+      </div>
+      <center>
+        <button type="button" class="btn btn-secondary" id="login-heree"  >Login</button>
+      </center>  
+      
+      <div class="modal-footer">
+        <div class="res1">*</div>
+      </div>
+    </div>
+  </div>
+</div>
+  </body>
+
+</html>

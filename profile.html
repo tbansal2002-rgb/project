@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap demo</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+    integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
+        
+
+  <script>
+    function loadFile(ref) {
+      //  alert();
+      var image = document.getElementById('prev');
+      image.src = URL.createObjectURL(ref.files[0]);
+    };
+    function loadFile1(ref) {
+      // alert();
+       var image = document.getElementById('prev1');
+       image.src = URL.createObjectURL(ref.files[0]);
+     };
+  </script>
+ 
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
+
+    <script>
+
+      $(document).ready(function(){
+          $("#Fetch").click(function()
+          {
+             //alert();
+              var email= $("#Email").val();
+              $.getJSON("/jsonFetchProfile?emailx="+email,function(jsonAry)
+              {
+                   // alert(JSON.stringify(jsonAry));
+                       $("#Name").val(jsonAry[0].name);
+                      $("#Contact").val(jsonAry[0].contactno);
+                      $("#Age").val(jsonAry[0].age);
+                      $("#Address").val(jsonAry[0].address);
+                      $("#city").val(jsonAry[0].city);
+                      $("#blood").val(jsonAry[0].bloodgroup);
+                      $("#gender").val(jsonAry[0].gender);
+                     $("#prev").prop("src","uploads/"+jsonAry[0].profilepic);
+                      $("#prev1").prop("src","uploads/"+jsonAry[0].validid);
+                    $("#example").val(jsonAry[0].disease);
+              })
+          });
+      });
+  </script>
+
+</head>
+
+<body>
+  <center>
+    <h2>Donars Info</h2>
+      <img src="pic/blood_donation_grace_ministry_21118.png">
+  </center>
+  <hr>
+  <div class="container">
+    <form class="row g-3" enctype="multipart/form-data" method="post" action="/profile">
+
+      <div class="row">
+        
+
+        <div class="col-md-6">
+          <label for="Email" class="form-label">Email Id</label>
+          <input type="text" class="form-control" id="Email" name="Email">          
+        </div>
+        <div class="col-md-6" style="margin-top: 30px;">
+          <button type="submit"  formaction="/profile-process" id="Fetch" name="Fetch" class="btn btn-primary">Fetch Data</button>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <div class="col-md-4">
+          <label for="Name" class="form-label">Name</label>
+          <input type="text" class="form-control" id="Name" name="Name">
+        </div>
+        <div class="col-md-4">
+          <label for="Contact" class="form-label">Contact NO.</label>
+          <input type="text" class="form-control" id="Contact" name="Contact">
+        </div>
+        <div class="col-md-4">
+          <label for="Age" class="form-label">Age</label>
+          <input type="text" class="form-control" id="Age" name="Age" >
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <label for="Address" class="form-label">Address</label>
+          <input type="text" class="form-control" id="Address" placeholder="1234 Main St" name="Address">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-4">
+          <label for="city" class="form-label">City</label>
+          <select id="city" name="city" class="form-select">
+            <option id="">select city</option>
+            <option id="bti">Bathinda</option>
+            <option id="chd">Chandigarh</option>
+            <option id="dli">Delhi</option>
+            <option id="gur">Gurhgoan</option>
+            <option id="Moh">Mohali</option>
+            <option id="Bom">Bombay</option>
+            <option id="Pune">Pune</option>
+            <option id="Bang">Banglore</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="blood" class="form-label">Blood Group</label>
+          <select id="blood" name="blood" class="form-select">
+            <option id="">select</option>
+            <option id="">A+</option>
+            <option id="">AB+</option>
+            <option id="">B+</option>
+            <option id="">B-</option>
+            <option id="">O-</option>
+            <option id="">O+</option>
+          </select>
+        </div>
+
+        <div class="col-md-4">
+          <label for="gender" class="form-label">Gender</label>
+          <select id="gender" name="gender" class="form-select">
+            <option id="">select</option>
+            <option id="bti">Male</option>
+            <option id="chd">Female</option>
+            <option id="dli">Other</option>
+            </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <label for="profile" class="form-label">profile pic</label>
+          <input type="file" class="form-control" id="profile" name="profile" onchange="loadFile(this)">
+            <img src="" class="" alt="" id="prev" width="300px" height="150px">
+
+        </div>
+
+         <div class="col-md-6">
+          <label for="validid" class="form-label">valid Id(adhar/pancard/passport)....</label>
+          <input type="file" class="form-control" id="validid" name="validid" onchange="loadFile1(this)">
+          <img src="" class="" alt="" id="prev1" width="300px" height="150px">
+         </div> 
+      </div>
+
+      <div class="mb-3">
+        <label for="example" class="form-label">Other Info(any disease)....</label>
+        <textarea class="form-control" id="example" name="example" rows="3"></textarea>
+      </div>
+
+       <div class="row">
+        <div class="col-12">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="invalidCheck2" required>
+      <label class="form-check-label" for="invalidCheck2">
+        Agree to terms and conditions
+      </label>
+    </div>
+   </div>
+
+      </div>
+      <center>
+     <button type="submit"  formaction="/profile-process" class="btn btn-primary">Submit</button>
+      <input type="submit" formaction="/profile-update" class="btn btn-primary" value="update">
+      </center>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
